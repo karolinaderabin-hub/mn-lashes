@@ -1,5 +1,5 @@
-import React, { useState } from "react";
 
+import React, { useState, useEffect } from "react";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Instagram,
   MapPin, Phone, Clock3, Sparkles, Star, Heart
@@ -13,7 +13,7 @@ const services = [
 ];
 
 const gallery = [
-  { src: "/moje1.png", alt: "Moja stylizacja rzęs 1" },
+  { src: "/moje1.jpg", alt: "Moja stylizacja rzęs 1" },
   { src: "/moje2.png", alt: "Moja stylizacja rzęs 2" },
   { src: "/moje3.png", alt: "Moja stylizacja rzęs 3" },
 ];
@@ -37,21 +37,39 @@ function SectionHeading({ eyebrow, title, note, light = false }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeReview, setActiveReview] = useState(0);
+  const [isReviewPaused, setIsReviewPaused] = useState(false);
+
+  useEffect(() => {
+    if (isReviewPaused) return;
+
+    const interval = setInterval(() => {
+      setActiveReview((current) => (current + 1) % reviews.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [isReviewPaused]);
 
   const closeMenu = () => setMenuOpen(false);
+
+  const nextReview = () => {
+    setActiveReview((current) => (current + 1) % reviews.length);
+  };
 
   return (
     <main>
       <div className="announcement">CHWILA DLA CIEBIE · PIĘKNO W KAŻDYM DETALU</div>
+
       <header className="header">
-       <img
-  src="/logo.png"
-  alt="M&M Lashes"
-  className="brand-logo"
-/>
+        <img
+          src="/logo.png"
+          alt="M&M Lashes"
+          className="brand-logo"
+        />
+
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Zamknij menu" : "Otwórz menu"}>
           {menuOpen ? <X /> : <Menu />}
         </button>
+
         <nav className={menuOpen ? "nav open" : "nav"}>
           <a href="#about" onClick={closeMenu}>O mnie</a>
           <a href="#services" onClick={closeMenu}>Usługi</a>
@@ -76,7 +94,7 @@ export default function App() {
 
       <section className="intro section-pad" id="about">
         <div className="intro-image-wrap">
-<img src="/moje-zdjecie.png" alt="Moje zdjęcie" />
+          <img src="/moje-zdjecie.png" alt="Moje zdjęcie" />
           <div className="image-stamp"><span>MADE WITH</span><Heart size={18} /><span>CARE</span></div>
         </div>
         <div className="intro-copy">
@@ -101,7 +119,7 @@ export default function App() {
             </article>
           ))}
         </div>
-        <p className="small-note">* Cennik ma charakter przykładowy — uzupełnij go o aktualne ceny salonu.</p>
+        
       </section>
 
       <section className="quote-band">
@@ -119,7 +137,7 @@ export default function App() {
             </figure>
           ))}
         </div>
-        <a className="text-link gallery-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={17} /> Zobacz więcej na Instagramie <ArrowUpRight size={15} /></a>
+        <a className="text-link gallery-link" href="https://www.instagram.com/mnlasheskrakow/" target="_blank" rel="noreferrer"><Instagram size={17} /> Zobacz więcej na Instagramie <ArrowUpRight size={15} /></a>
       </section>
 
       <section className="prices section-pad" id="prices">
@@ -142,17 +160,31 @@ export default function App() {
 
       <section className="reviews section-pad">
         <SectionHeading eyebrow="SŁOWA, KTÓRE CIESZĄ" title={<>Wasze <em>opinie.</em></>} />
-        <div className="review-card">
+
+        <div
+          className="review-card"
+          onClick={nextReview}
+          onMouseEnter={() => setIsReviewPaused(true)}
+          onMouseLeave={() => setIsReviewPaused(false)}
+        >
           <div className="stars" aria-label="5 gwiazdek"><Star /><Star /><Star /><Star /><Star /></div>
           <blockquote>„{reviews[activeReview].quote}”</blockquote>
           <span className="review-name">{reviews[activeReview].name}</span>
+
           <div className="review-controls">
             {reviews.map((review, index) => (
-              <button key={review.name} className={activeReview === index ? "dot active" : "dot"} onClick={() => setActiveReview(index)} aria-label={`Opinia ${index + 1}`} />
+              <button
+                key={review.name}
+                className={activeReview === index ? "dot active" : "dot"}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setActiveReview(index);
+                }}
+                aria-label={`Opinia ${index + 1}`}
+              />
             ))}
           </div>
         </div>
-        <p className="small-note">Przykładowe opinie — zastąp je prawdziwymi recenzjami klientek.</p>
       </section>
 
       <section className="contact section-pad" id="contact">
@@ -160,19 +192,21 @@ export default function App() {
           <span className="eyebrow">ZASŁUGUJESZ NA TĘ CHWILĘ</span>
           <h2>Gotowa na nowe<br /><em>spojrzenie?</em></h2>
           <p>Odezwij się i zarezerwuj swój termin. Z przyjemnością zadbam o Twoje rzęsy.</p>
-          <a className="button button-light" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Napisz na Instagramie <ArrowUpRight size={16} /></a>
+          <a className="button button-light" href="https://www.instagram.com/mnlasheskrakow/" target="_blank" rel="noreferrer">Napisz na Instagramie <ArrowUpRight size={16} /></a>
         </div>
         <div className="contact-details">
-          <div><MapPin /><span><b>ADRES</b>Twoje miasto, ul. Przykładowa 1</span></div>
+          <div><MapPin /><span><b>ADRES</b>Kraków, Stradom</span></div>
           <div><Phone /><span><b>TELEFON</b>+48 000 000 000</span></div>
-          <div><Clock3 /><span><b>GODZINY OTWARCIA</b>Pon.–Pt. 9:00–18:00<br />Sob. 9:00–14:00</span></div>
-          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" className="social-link"><Instagram /> @lashatelier <ArrowUpRight size={15} /></a>
+          <div><Clock3 /><span><b>GODZINY OTWARCIA</b>Zapytaj<br />O wolny termin</span></div>
+          <a href="https://www.instagram.com/mnlasheskrakow/" target="_blank" rel="noreferrer" className="social-link"><Instagram /> @mnlasheskrakow <ArrowUpRight size={15} /></a>
         </div>
       </section>
 
       <footer className="footer">
-        <a className="brand footer-brand" href="#home"><span className="brand-mark">L<span>.</span></span><span className="brand-name">LASH ATELIER<small>BEAUTY STUDIO</small></span></a>
-        <span>© {new Date().getFullYear()} LASH ATELIER. WSZYSTKIE PRAWA ZASTRZEŻONE.</span>
+        <a className="brand footer-brand" href="#home">
+          <img src="/logo.png" alt="M&N Lashes" className="brand-mark footer-logo" />
+          <span className="brand-name">KRAKOW<small>BEAUTY STUDIO</small></span></a>
+        <span>© {new Date().getFullYear()} m&n lashes. WSZYSTKIE PRAWA ZASTRZEŻONE.</span>
         <a href="#home">DO GÓRY ↑</a>
       </footer>
     </main>

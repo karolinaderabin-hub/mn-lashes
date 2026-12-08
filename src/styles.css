@@ -55,7 +55,12 @@ button{font:inherit}
 .service-bottom strong{font-size:13px;color:#b834c4}
 .small-note{text-align:center;color:#a46aaa;font-size:9px;letter-spacing:.3px;margin-top:25px}.quote-band{background:#b834c4;color:#f8f1e9;text-align:center;padding:75px 20px}.quote-band 
 .eyebrow{color:#e0cbb8}.quote-band p{font-family:"Playfair Display",serif;font-size:clamp(27px,4vw,43px);margin:22px 0 0}.quote-band em{color:#e4c8ae}
-.gallery-section{background:#FFFFFF}.gallery-gri d{display:grid;grid-template-columns:1.15fr .85fr 1fr;gap:18px;align-items:start}.gallery-item{margin:0;position:relative;overflow:hidden;background:#f5e4f7}.gallery-item img{width:100%;height:390px;display:block;object-fit:cover;transition:transform .6s}.gallery-2{margin-top:55px}.gallery-2 img{height:335px}.gallery-3{margin-top:20px}.gallery-3 img{height:365px}.gallery-item:hover img{transform:scale(1.045)}.gallery-item figcaption{position:absolute;bottom:0;left:0;background:#FFFFFFE8;color:#75427c;padding:12px 15px;font-size:8px;letter-spacing:2px}.gallery-link{display:flex;width:max-content;margin:38px auto 0;color:#b834c4}
+.gallery-section{background:#FFFFFF}.gallery-gri d{display:grid;grid-template-columns:1.15fr .85fr 1fr;gap:18px;align-items:start}
+.gallery-item{margin:0;position:relative;overflow:hidden;background:#f5e4f7}
+.gallery-item img{width:100%;height:335px;display:block;object-fit:cover;transition:transform .6s}
+.gallery-2{margin-top:55px}.gallery-2 img{height:335px}
+.gallery-3{margin-top: 55px}.gallery-3 img{height:335px}
+.gallery-item:hover img{transform:scale(1.045)}.gallery-item figcaption{position:absolute;bottom:0;left:0;background:#FFFFFFE8;color:#75427c;padding:12px 15px;font-size:8px;letter-spacing:2px}.gallery-link{display:flex;width:max-content;margin:38px auto 0;color:#b834c4}
 .prices {
   display: grid;
   grid-template-columns: .8fr 1.2fr;
@@ -379,25 +384,83 @@ footer {
   .service-bottom { font-size: 9px; }
   .service-bottom strong { font-size: 11px; }
   .quote-band { padding: 65px 8%; }
-  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gallery-grid {
+  grid-template-columns: 1fr 1fr;
+  row-gap: 12px !important;
+  column-gap: 12px;
+}
   .gallery-item img, .gallery-2 img, .gallery-3 img { height: 260px; }
-  .gallery-2, .gallery-3 { margin-top: 0; }
-  .gallery-3 { grid-column: 1/-1; width: 70%; justify-self: center; }
+  .gallery-2,
+.gallery-3 {
+  margin-top: 0 !important;
+}
+  .gallery-3 { grid-column: 1/-1; width: 100%;justify-self: stretch;  }
   .prices { grid-template-columns: 1fr; gap: 40px; }
   .price-row { padding: 18px 0; }
   .price-row strong { font-size: 17px; }
   .contact { grid-template-columns: 1fr; gap: 45px; }
   .contact-details { padding-left: 22px; }
-  .footer { padding: 25px 7%; gap: 18px; flex-wrap: wrap; }
+  .footer { padding: 10px 7%; gap: 18px; flex-wrap: wrap; }
   .footer > span { order: 3; width: 100%; font-size: 7px; }
   .footer > a:last-child { font-size: 7px; }
 }
 
 /* MAŁE TELEFONY */
 @media (max-width: 380px) {
-  .service-grid { grid-template-columns: 1fr; }
+  .gallery-grid {
+  grid-template-columns: 1fr;
+  row-gap: 12px !important;
+}
   .service-card { min-height: 220px; }
-  .gallery-grid { grid-template-columns: 1fr; }
+
   .gallery-3 { grid-column: auto; width: 100%; }
   .gallery-item img, .gallery-2 img, .gallery-3 img { height: 300px; }
+}
+.footer-logo {
+  width: 155px;
+  height: 155px;
+  object-fit: contain;
+  display: block;
+}
+@media (max-width: 600px) {
+  .footer {
+    min-height: 0;
+    padding: 8px 7%;
+    gap: 12px;
+  }
+}
+.footer {
+  min-height: 75px;
+  padding: 8px 7%;
+  position: relative;
+  overflow: visible;
+}
+
+.footer-brand {
+  position: relative;
+}
+
+.footer-logo {
+  width: 155px;
+  height: 155px;
+  object-fit: contain;
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: px;
+  z-index: 2;
+}
+
+@media (max-width: 700px) {
+  .gallery-grid {
+    row-gap: 20px !important;
+  }
+
+  .gallery-2,
+  .gallery-3 {
+    margin-top: 0 !important;
+  }
+}
+.footer-brand {
+  padding-left: 155px;
 }
